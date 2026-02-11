@@ -1,0 +1,57 @@
+<div class="app-container">
+  <header>
+    <h1>🚀 {{ title() }}</h1>
+    <p class="subtitle">Master Angular Signals with Interactive Examples</p>
+  </header>
+
+  <nav class="tab-nav">
+    <button 
+      [class.active]="activeTab() === 'basics'" 
+      (click)="setTab('basics')"
+    >
+      📚 Signal Basics
+    </button>
+    <button 
+      [class.active]="activeTab() === 'counter'" 
+      (click)="setTab('counter')"
+    >
+      🔢 Counter Demo
+    </button>
+    <button 
+      [class.active]="activeTab() === 'forms'" 
+      (click)="setTab('forms')"
+    >
+      📝 Signal Forms
+    </button>
+    <button 
+      [class.active]="activeTab() === 'state'" 
+      (click)="setTab('state')"
+    >
+      📊 State Management
+    </button>
+  </nav>
+
+  <main>
+    @switch (activeTab()) {
+      @case ('basics') {
+        <app-signal-basics />
+      }
+      @case ('counter') {
+        <app-counter />
+      }
+      @case ('forms') {
+        <app-signal-forms />
+      }
+      @case ('state') {
+        <app-state-management />
+      }
+    }
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>💡 <strong>Interview Tip:</strong> Open the browser console to see effect() logs in action!</p>
+      <p>Built with Angular Signals | Perfect for Interview Preparation</p>
+    </div>
+  </footer>
+</div>
